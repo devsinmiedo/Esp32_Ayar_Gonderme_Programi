@@ -39,7 +39,7 @@
             BaudrateSecimi = new ComboBox();
             label7 = new Label();
             txtPassword = new TextBox();
-            txtServer = new TextBox();
+            txtStaticIp = new TextBox();
             btnGonder = new Button();
             btnSerialOku = new Button();
             BaglantiDurumuLabel = new Label();
@@ -47,6 +47,11 @@
             btnBaglan = new Button();
             label9 = new Label();
             ComPortSecimi = new ComboBox();
+            label6 = new Label();
+            txtGateway = new TextBox();
+            txtSubnet = new Label();
+            textBox2 = new TextBox();
+            btnReset = new Button();
             SuspendLayout();
             // 
             // txtDeviceId
@@ -87,11 +92,11 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Segoe UI", 9.75F);
-            label3.Location = new Point(60, 255);
+            label3.Location = new Point(50, 255);
             label3.Name = "label3";
-            label3.Size = new Size(52, 17);
+            label3.Size = new Size(61, 17);
             label3.TabIndex = 6;
-            label3.Text = "Server :";
+            label3.Text = "Static Ip :";
             // 
             // label4
             // 
@@ -118,7 +123,7 @@
             AyarGondermeDurumuLabel.AutoSize = true;
             AyarGondermeDurumuLabel.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 162);
             AyarGondermeDurumuLabel.ForeColor = Color.LimeGreen;
-            AyarGondermeDurumuLabel.Location = new Point(268, 405);
+            AyarGondermeDurumuLabel.Location = new Point(267, 484);
             AyarGondermeDurumuLabel.Name = "AyarGondermeDurumuLabel";
             AyarGondermeDurumuLabel.Size = new Size(0, 25);
             AyarGondermeDurumuLabel.TabIndex = 12;
@@ -148,16 +153,16 @@
             txtPassword.Size = new Size(163, 23);
             txtPassword.TabIndex = 2;
             // 
-            // txtServer
+            // txtStaticIp
             // 
-            txtServer.Location = new Point(118, 254);
-            txtServer.Name = "txtServer";
-            txtServer.Size = new Size(163, 23);
-            txtServer.TabIndex = 3;
+            txtStaticIp.Location = new Point(118, 254);
+            txtStaticIp.Name = "txtStaticIp";
+            txtStaticIp.Size = new Size(163, 23);
+            txtStaticIp.TabIndex = 3;
             // 
             // btnGonder
             // 
-            btnGonder.Location = new Point(206, 311);
+            btnGonder.Location = new Point(206, 369);
             btnGonder.Name = "btnGonder";
             btnGonder.Size = new Size(75, 23);
             btnGonder.TabIndex = 9;
@@ -166,7 +171,7 @@
             // 
             // btnSerialOku
             // 
-            btnSerialOku.Location = new Point(118, 311);
+            btnSerialOku.Location = new Point(118, 369);
             btnSerialOku.Name = "btnSerialOku";
             btnSerialOku.Size = new Size(75, 23);
             btnSerialOku.TabIndex = 11;
@@ -178,7 +183,7 @@
             BaglantiDurumuLabel.AutoSize = true;
             BaglantiDurumuLabel.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 162);
             BaglantiDurumuLabel.ForeColor = SystemColors.WindowText;
-            BaglantiDurumuLabel.Location = new Point(295, 380);
+            BaglantiDurumuLabel.Location = new Point(294, 416);
             BaglantiDurumuLabel.Name = "BaglantiDurumuLabel";
             BaglantiDurumuLabel.Size = new Size(0, 25);
             BaglantiDurumuLabel.TabIndex = 15;
@@ -187,16 +192,16 @@
             // 
             richTextBox1.Location = new Point(343, 109);
             richTextBox1.Name = "richTextBox1";
-            richTextBox1.Size = new Size(359, 225);
+            richTextBox1.Size = new Size(359, 283);
             richTextBox1.TabIndex = 16;
             richTextBox1.Text = "";
             richTextBox1.TextChanged += richTextBox1_TextChanged;
             // 
             // btnBaglan
             // 
-            btnBaglan.Location = new Point(118, 283);
+            btnBaglan.Location = new Point(118, 341);
             btnBaglan.Name = "btnBaglan";
-            btnBaglan.Size = new Size(163, 23);
+            btnBaglan.Size = new Size(75, 23);
             btnBaglan.TabIndex = 17;
             btnBaglan.Text = "Bağlan";
             btnBaglan.UseVisualStyleBackColor = true;
@@ -219,11 +224,59 @@
             ComPortSecimi.Size = new Size(163, 23);
             ComPortSecimi.TabIndex = 18;
             // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Font = new Font("Segoe UI", 9.75F);
+            label6.Location = new Point(48, 284);
+            label6.Name = "label6";
+            label6.Size = new Size(64, 17);
+            label6.TabIndex = 21;
+            label6.Text = "Gateway :";
+            // 
+            // txtGateway
+            // 
+            txtGateway.Location = new Point(118, 283);
+            txtGateway.Name = "txtGateway";
+            txtGateway.Size = new Size(163, 23);
+            txtGateway.TabIndex = 20;
+            // 
+            // txtSubnet
+            // 
+            txtSubnet.AutoSize = true;
+            txtSubnet.Font = new Font("Segoe UI", 9.75F);
+            txtSubnet.Location = new Point(56, 313);
+            txtSubnet.Name = "txtSubnet";
+            txtSubnet.Size = new Size(55, 17);
+            txtSubnet.TabIndex = 23;
+            txtSubnet.Text = "Subnet :";
+            // 
+            // textBox2
+            // 
+            textBox2.Location = new Point(118, 312);
+            textBox2.Name = "textBox2";
+            textBox2.Size = new Size(163, 23);
+            textBox2.TabIndex = 22;
+            // 
+            // btnReset
+            // 
+            btnReset.Location = new Point(206, 340);
+            btnReset.Name = "btnReset";
+            btnReset.Size = new Size(75, 23);
+            btnReset.TabIndex = 24;
+            btnReset.Text = "Reset";
+            btnReset.UseVisualStyleBackColor = true;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(731, 548);
+            Controls.Add(btnReset);
+            Controls.Add(txtSubnet);
+            Controls.Add(textBox2);
+            Controls.Add(label6);
+            Controls.Add(txtGateway);
             Controls.Add(label9);
             Controls.Add(ComPortSecimi);
             Controls.Add(btnBaglan);
@@ -239,7 +292,7 @@
             Controls.Add(label3);
             Controls.Add(label2);
             Controls.Add(label1);
-            Controls.Add(txtServer);
+            Controls.Add(txtStaticIp);
             Controls.Add(txtPassword);
             Controls.Add(txtSsid);
             Controls.Add(txtDeviceId);
@@ -263,7 +316,7 @@
         private ComboBox BaudrateSecimi;
         private Label label7;
         private TextBox txtPassword;
-        private TextBox txtServer;
+        private TextBox txtStaticIp;
         private Button btnGonder;
         private Button btnSerialOku;
         private Label BaglantiDurumuLabel;
@@ -271,5 +324,10 @@
         private Button btnBaglan;
         private Label label9;
         private ComboBox ComPortSecimi;
+        private Label label6;
+        private TextBox txtGateway;
+        private Label txtSubnet;
+        private TextBox textBox2;
+        private Button btnReset;
     }
 }

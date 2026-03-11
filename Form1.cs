@@ -13,6 +13,7 @@ namespace Esp32_Panel
             btnBaglan.Click += btnBaglan_Click;
             btnGonder.Click += btnGonder_Click;
             btnSerialOku.Click += btnSerialOku_Click;
+            btnReset.Click += btnReset_Click;
         }
 
         private void Form1_Load(object sender, EventArgs e)
@@ -95,10 +96,12 @@ namespace Esp32_Panel
 
             var json = new
             {
+                cmd = "config",
                 SSID = txtSsid.Text ?? "",
                 Password = txtPassword.Text ?? "",
-                DeviceId = txtDeviceId.Text ?? "",
-                ServerUrl = txtServer.Text ?? ""
+                IP = txtStaticIp.Text ?? "",
+                Gateway = txtGateway.Text ?? "",
+                Subnet = textBox2.Text ?? ""
             };
 
             string jsonString = JsonSerializer.Serialize(json);
@@ -136,6 +139,23 @@ namespace Esp32_Panel
             catch (Exception ex)
             {
                 MessageBox.Show(this, "Okuma hatası: " + ex.Message, "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void btnReset_Click(object sender, EventArgs e)
+        {
+            if (_serialPort == null || !_serialPort.IsOpen)
+            {
+                MessageBox.Show(this, "Önce serial port bağlantısı kurun.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            try
+            {
+                _serialPort.WriteLine("{\"cmd\":\"clear\"}");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, "Reset gönderim hatası: " + ex.Message, "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
